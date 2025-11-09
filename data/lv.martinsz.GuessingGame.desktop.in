@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=guessinggame
+Exec=guessinggame
+Icon=lv.martinsz.GuessingGame
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

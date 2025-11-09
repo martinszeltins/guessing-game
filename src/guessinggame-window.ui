@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="GuessinggameWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">GuessingGame</property>
+    <property name="default-width">800</property>
+    <property name="default-height">600</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
+                <property name="menu-model">primary_menu</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">20</property>
+            <property name="margin-start">40</property>
+            <property name="margin-end">40</property>
+            <property name="margin-top">40</property>
+            <property name="margin-bottom">40</property>
+            <property name="halign">center</property>
+            <property name="valign">center</property>
+            
+            <!-- Title -->
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Guessing Game</property>
+                <style>
+                  <class name="title-1"/>
+                </style>
+              </object>
+            </child>
+            
+            <!-- Result/Status Message -->
+            <child>
+              <object class="GtkLabel" id="result_label">
+                <property name="label" translatable="yes">Ready to start!</property>
+                <property name="wrap">true</property>
+                <property name="justify">center</property>
+                <style>
+                  <class name="title-3"/>
+                </style>
+              </object>
+            </child>
+            
+            <!-- Display Area for Current Guess -->
+            <child>
+              <object class="GtkFrame">
+                <property name="margin-top">20</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">10</property>
+                    <property name="margin-start">20</property>
+                    <property name="margin-end">20</property>
+                    <property name="margin-top">15</property>
+                    <property name="margin-bottom">15</property>
+                    
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Your guess:</property>
+                        <property name="halign">start</property>
+                        <style>
+                          <class name="caption"/>
+                        </style>
+                      </object>
+                    </child>
+                    
+                    <child>
+                      <object class="GtkLabel" id="display_label">
+                        <property name="label"></property>
+                        <property name="halign">center</property>
+                        <property name="height-request">40</property>
+                        <style>
+                          <class name="title-2"/>
+                          <class name="accent"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            
+            <!-- Input Entry -->
+            <child>
+              <object class="GtkEntry" id="guess_entry">
+                <property name="placeholder-text" translatable="yes">Type your guess here...</property>
+                <property name="halign">center</property>
+                <property name="width-request">300</property>
+                <property name="sensitive">false</property>
+                <signal name="changed" handler="on_guess_entry_changed" swapped="no"/>
+                <signal name="activate" handler="on_guess_entry_activate" swapped="no"/>
+              </object>
+            </child>
+            
+            <!-- Button Box -->
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">20</property>
+                <property name="halign">center</property>
+                <property name="margin-top">20</property>
+                
+                <child>
+                  <object class="GtkButton" id="start_button">
+                    <property name="label" translatable="yes">Start Game</property>
+                    <property name="width-request">120</property>
+                    <signal name="clicked" handler="on_start_button_clicked" swapped="no"/>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+                
+                <child>
+                  <object class="GtkButton" id="guess_button">
+                    <property name="label" translatable="yes">Guess!</property>
+                    <property name="width-request">120</property>
+                    <property name="sensitive">false</property>
+                    <signal name="clicked" handler="on_guess_button_clicked" swapped="no"/>
+                    <style>
+                      <class name="default"/>
+                    </style>
+                  </object>
+                </child>
+                
+                <child>
+                  <object class="GtkButton" id="reset_button">
+                    <property name="label" translatable="yes">Reset</property>
+                    <property name="width-request">120</property>
+                    <signal name="clicked" handler="on_reset_button_clicked" swapped="no"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About GuessingGame</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>
