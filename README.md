@@ -1,3 +1,1 @@
-# guessinggame
-
-A description of this project.
+## Guessing Game (GNOME Application)
